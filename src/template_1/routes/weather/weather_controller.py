@@ -28,6 +28,9 @@ else:
         """
         Fetch weather alerts from the National Weather Service API.
         """
+        response.headers["API-Version"] = (
+                f"{API_VERSION} - {FEATURE_OR_CODENAME}"
+            )
         try:
             weather_alerts = await fetch_weather_alerts(request_object)
             if not weather_alerts:

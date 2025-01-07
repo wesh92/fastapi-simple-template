@@ -88,10 +88,8 @@ async def get_current_user(
     )
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        print(f"Token payload: {payload}")  # Debug line
         username: str = payload.get("sub")
         token_scopes = payload.get("scopes", [])
-        print(f"Token scopes: {token_scopes}")  # Debug line
         token_data = TokenData(scopes=token_scopes, username=username)
     except (InvalidTokenError, ValidationError):
         raise credentials_exception
