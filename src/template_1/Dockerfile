@@ -1,6 +1,7 @@
 FROM python:3.12-slim-bookworm
 
 ENV UV_COMPILE_BYTECODE=1
+ENV UV_LINK_MODE=copy
 
 # Install necessary system dependencies
 # We keep curl and ca-certificates for uv installation

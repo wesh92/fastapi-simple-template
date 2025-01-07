@@ -4,12 +4,13 @@ import logging
 from typing import List, Tuple
 from fastapi import FastAPI, APIRouter
 from fastapi.logger import logger
-from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
+from fastapi.openapi.docs import get_swagger_ui_html
 
 from documentation.docs import API_DOCS_METADATA
 from internal.dependencies.default_responses import DEFAULT_RESPONSES
 
 from internal.auth.auth_controller import router as auth_router
+from internal.health.healthcheck import router as healthcheck_router
 from routes.weather.weather_controller import ENDPOINT_ACTIVE as WEATHER_ENDPOINT_ACTIVE, router as weather_router
 
 def configure_router(router: APIRouter, responses: dict) -> APIRouter:
@@ -44,6 +45,8 @@ def setup_routers(app: FastAPI) -> None:
         # Add more routers as needed:
         # (users_router, "/users", ["users"]),
         (weather_router, "/weather", ["weather"]) if WEATHER_ENDPOINT_ACTIVE else ...,
+        (healthcheck_router, "/health", ["health"]),
+        
     ]
     
     for router, prefix, tags in router_configs:

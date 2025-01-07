@@ -1,5 +1,5 @@
-API_VERSION = "0.1.0"
-FEATURE_OR_CODENAME = "Feature Name or Codename, Appears in Swagger Docs"
+API_VERSION = "0.1.5"
+FEATURE_OR_CODENAME = "Basic Setup"
 
 
 
@@ -18,8 +18,16 @@ API_DOCS_METADATA = {
     "version": f"{API_VERSION} - {FEATURE_OR_CODENAME}",
     "openapi_tags": [
         {
-            "name": "name",
-            "description": "Endpoint description",
+            "name": "auth",
+            "description": "Authentication and Authorization",
+        },
+        {
+            "name": "weather",
+            "description": "Weather Data",
+        },
+        {
+            "name": "health",
+            "description": "Health Check",
         },
     ],
 }
